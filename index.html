@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6b55"><meta name="description" content="سوق الهواتف الجزائر - بيع وشراء الهواتف الجديدة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>سوق الهواتف الجزائر</title>
+<style>
+:root{--green:#0b6b55;--bg:#f4f7f6;--ink:#172522;--muted:#65736f;--line:#e2e9e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Tahoma,Arial;color:var(--ink)}
+header{background:var(--green);color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
+.wrap{max-width:760px;margin:auto;padding:0 14px}header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:0}header p{margin:8px 0 0;color:#e4f4ef;font-size:14px}
+.search{display:flex;gap:8px;margin-top:18px}.search input{flex:1;min-width:0}
+input,select,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;width:100%;color:var(--ink)}
+button{font:inherit;border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e6f1ed;color:var(--green)}button.small{padding:8px 12px;font-size:13px}
+main{padding:18px 0 90px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
+h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.phone-art{height:125px;background:linear-gradient(135deg,#e6f2ee,#f8faf9);display:grid;place-items:center;font-size:52px}
+.card-body{padding:11px}.card h3{font-size:15px;margin:0 0 6px}.price{font-weight:800;color:var(--green);margin:6px 0}.card .muted{display:block}
+.empty{background:white;border:1px dashed #b9cbc4;padding:25px;text-align:center;border-radius:16px;color:var(--muted);grid-column:1/-1}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px}
+form{display:grid;gap:10px}.hidden{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:10px}
+nav button{flex:1;max-width:360px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.phone-art{height:145px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="top"><h1>📱 سوق الهواتف الجزائر</h1><span>🇩🇿</span></div>
+<p>بيع وشراء الهواتف الجديدة في 58 ولاية</p>
+<div class="search"><input id="q" placeholder="ابحث عن هاتف أو ماركة..."><button id="searchBtn">بحث</button></div>
+</div></header>
+<main class="wrap">
+<div class="section-head"><h2>تصفح الهواتف</h2><span class="muted" id="count">0 إعلان</span></div>
+<div class="filters">
+<select id="brand"><option value="">كل الماركات</option><option>Samsung</option><option>Apple</option><option>Xiaomi</option><option>Oppo</option><option>Realme</option><option>Honor</option><option>Infinix</option><option>أخرى</option></select>
+<select id="wilaya"><option value="">كل الولايات</option></select>
+</div>
+<div id="listings" class="grid"></div>
+<section class="panel hidden" id="addPanel">
+<div class="section-head"><h2>أضف إعلان هاتف جديد</h2><button class="secondary small" id="closeForm">إغلاق</button></div>
+<form id="adForm">
+<input id="model" required placeholder="اسم الهاتف والموديل">
+<select id="adBrand" required><option value="">اختر الماركة</option><option>Samsung</option><option>Apple</option><option>Xiaomi</option><option>Oppo</option><option>Realme</option><option>Honor</option><option>Infinix</option><option>أخرى</option></select>
+<input id="price" type="number" min="1" required placeholder="السعر بالدينار الجزائري">
+<select id="adWilaya" required></select>
+<input id="seller" required placeholder="اسم البائع أو المحل">
+<input id="phone" type="tel" required placeholder="رقم الهاتف">
+<textarea id="details" rows="3" placeholder="المواصفات والتفاصيل (اختياري)"></textarea>
+<button type="submit">نشر الإعلان التجريبي</button>
+<p class="muted">هذه نسخة تجريبية: الإعلان يُحفظ على هذا الجهاز فقط، وليس ظاهراً لبقية المستخدمين بعد.</p>
+</form></section>
+<footer>سوق الهواتف الجزائر © 2026 — نسخة أولية تجريبية</footer>
+</main>
+<nav><button class="secondary" id="homeBtn">الرئيسية</button><button id="addBtn">＋ أضف إعلان</button></nav>
+<script>
+const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const $=id=>document.getElementById(id);
+function fillWilayas(id){$(id).innerHTML='<option value="">اختر الولاية</option>'+wilayas.map(w=>`<option>${w}</option>`).join('')}
+fillWilayas("wilaya");fillWilayas("adWilaya");
+const seed=[
+{model:"Samsung Galaxy A55",brand:"Samsung",price:73500,wilaya:"الجزائر",seller:"متجر تجريبي",phone:"0550000000",details:"جديد"},
+{model:"iPhone 15",brand:"Apple",price:169000,wilaya:"وهران",seller:"متجر تجريبي",phone:"0550000000",details:"جديد"},
+{model:"Xiaomi Redmi Note 13",brand:"Xiaomi",price:49000,wilaya:"الأغواط",seller:"متجر تجريبي",phone:"0550000000",details:"جديد"}
+];
+let ads=JSON.parse(localStorage.getItem("souqPhoneAds")||"null")||seed;
+function render(){
+ let q=$("q").value.trim().toLowerCase(),b=$("brand").value,w=$("wilaya").value;
+ let filtered=ads.filter(a=>(!q||(a.model+" "+a.brand).toLowerCase().includes(q))&&(!b||a.brand===b)&&(!w||a.wilaya===w));
+ $("count").textContent=filtered.length+" إعلان";
+ $("listings").innerHTML=filtered.length?filtered.map(a=>`<article class="card"><div class="phone-art">📱</div><div class="card-body"><h3>${esc(a.model)}</h3><span class="muted">${esc(a.brand)} · جديد</span><div class="price">${Number(a.price).toLocaleString("fr-FR")} دج</div><span class="muted">📍 ${esc(a.wilaya)}</span><span class="muted">${esc(a.seller)}</span><a href="tel:${esc(a.phone)}"><button class="small" style="margin-top:10px;width:100%">اتصل بالبائع</button></a></div></article>`).join(""):'<div class="empty">لا توجد إعلانات مطابقة حالياً.</div>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("searchBtn").onclick=render;$("brand").onchange=render;$("wilaya").onchange=render;
+$("addBtn").onclick=()=>$("addPanel").classList.remove("hidden");
+$("closeForm").onclick=()=>$("addPanel").classList.add("hidden");
+$("homeBtn").onclick=()=>{ $("addPanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"}) };
+$("adForm").onsubmit=e=>{e.preventDefault();ads.unshift({model:$("model").value,brand:$("adBrand").value,price:$("price").value,wilaya:$("adWilaya").value,seller:$("seller").value,phone:$("phone").value,details:$("details").value});localStorage.setItem("souqPhoneAds",JSON.stringify(ads));e.target.reset();$("addPanel").classList.add("hidden");render();alert("تم حفظ الإعلان في هذه النسخة التجريبية على جهازك.")};
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")render()});render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
